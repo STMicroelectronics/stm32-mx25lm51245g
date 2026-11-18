@@ -1547,15 +1547,13 @@ int32_t MX25LM51245G_ReadID(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface_t Mo
   s_command.Address            = 0U;
   s_command.AlternateBytesMode = HAL_XSPI_ALT_BYTES_NONE;
   s_command.DataMode           = (Mode == MX25LM51245G_SPI_MODE) ? HAL_XSPI_DATA_1_LINE : HAL_XSPI_DATA_8_LINES;
-  s_command.DataDTRMode        = (Rate == MX25LM51245G_DTR_TRANSFER)
-                                 ? HAL_XSPI_DATA_DTR_ENABLE
-                                 : HAL_XSPI_DATA_DTR_DISABLE;
+  s_command.DataDTRMode        = HAL_XSPI_DATA_DTR_DISABLE;
   s_command.DummyCycles        = (Mode == MX25LM51245G_SPI_MODE)
                                  ? 0U
                                  : ((Rate == MX25LM51245G_DTR_TRANSFER)
                                     ? DUMMY_CYCLES_REG_OCTAL_DTR
                                     : DUMMY_CYCLES_REG_OCTAL);
-  s_command.DataLength             = 3U;
+  s_command.DataLength         = 3U;
   s_command.DQSMode            = (Rate == MX25LM51245G_DTR_TRANSFER) ? HAL_XSPI_DQS_ENABLE : HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
