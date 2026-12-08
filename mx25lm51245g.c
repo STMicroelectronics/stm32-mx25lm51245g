@@ -129,7 +129,7 @@ int32_t MX25LM51245G_AutoPollingMemReady(XSPI_HandleTypeDef *Ctx, MX25LM51245G_I
   s_command.DQSMode            = (Rate == MX25LM51245G_DTR_TRANSFER) ? HAL_XSPI_DQS_ENABLE : HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   s_config.MatchValue         = 0U;
   s_config.MatchMask          = MX25LM51245G_SR_WIP;
@@ -204,7 +204,7 @@ int32_t MX25LM51245G_ReadSTR(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface_t M
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -255,7 +255,7 @@ int32_t MX25LM51245G_ReadDTR(XSPI_HandleTypeDef *Ctx, uint8_t *pData, uint32_t R
   s_command.DQSMode            = HAL_XSPI_DQS_ENABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -328,7 +328,7 @@ int32_t MX25LM51245G_PageProgram(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Configure the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -378,7 +378,7 @@ int32_t MX25LM51245G_PageProgramDTR(XSPI_HandleTypeDef *Ctx, uint8_t *pData, uin
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Configure the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -450,7 +450,7 @@ int32_t MX25LM51245G_BlockErase(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface_
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   switch (Mode)
   {
@@ -530,7 +530,7 @@ int32_t MX25LM51245G_ChipErase(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface_t
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -588,7 +588,7 @@ int32_t MX25LM51245G_EnableSTRMemoryMappedMode(XSPI_HandleTypeDef *Ctx, MX25LM51
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the read command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -655,7 +655,7 @@ int32_t MX25LM51245G_EnableDTRMemoryMappedMode(XSPI_HandleTypeDef *Ctx, MX25LM51
   s_command.DQSMode            = HAL_XSPI_DQS_ENABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -725,7 +725,7 @@ int32_t MX25LM51245G_Suspend(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface_t M
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -776,7 +776,7 @@ int32_t MX25LM51245G_Resume(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface_t Mo
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -829,7 +829,7 @@ int32_t MX25LM51245G_WriteEnable(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -917,7 +917,7 @@ int32_t MX25LM51245G_WriteDisable(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interfac
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -983,7 +983,7 @@ int32_t MX25LM51245G_ReadStatusRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_In
   s_command.DQSMode            = (Rate == MX25LM51245G_DTR_TRANSFER) ? HAL_XSPI_DQS_ENABLE : HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1040,7 +1040,7 @@ int32_t MX25LM51245G_WriteStatusRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_I
   s_command.InstructionDTRMode = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_INSTRUCTION_DTR_ENABLE
                                  : HAL_XSPI_INSTRUCTION_DTR_DISABLE;
-  s_command.InstructionWidth    = (Mode == MX25LM51245G_SPI_MODE)
+  s_command.InstructionWidth   = (Mode == MX25LM51245G_SPI_MODE)
                                  ? HAL_XSPI_INSTRUCTION_8_BITS
                                  : HAL_XSPI_INSTRUCTION_16_BITS;
   s_command.Instruction        = (Mode == MX25LM51245G_SPI_MODE)
@@ -1050,7 +1050,7 @@ int32_t MX25LM51245G_WriteStatusRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_I
   s_command.AddressDTRMode     = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_ADDRESS_DTR_ENABLE
                                  : HAL_XSPI_ADDRESS_DTR_DISABLE;
-  s_command.AddressWidth        = HAL_XSPI_ADDRESS_32_BITS;
+  s_command.AddressWidth       = HAL_XSPI_ADDRESS_32_BITS;
   s_command.Address            = 0U;
   s_command.AlternateBytesMode = HAL_XSPI_ALT_BYTES_NONE;
   s_command.DataMode           = (Mode == MX25LM51245G_SPI_MODE) ? HAL_XSPI_DATA_1_LINE : HAL_XSPI_DATA_8_LINES;
@@ -1058,11 +1058,11 @@ int32_t MX25LM51245G_WriteStatusRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_I
                                  ? HAL_XSPI_DATA_DTR_ENABLE
                                  : HAL_XSPI_DATA_DTR_DISABLE;
   s_command.DummyCycles        = 0U;
-  s_command.DataLength             = (Mode == MX25LM51245G_SPI_MODE) ? 2U : ((Rate == MX25LM51245G_DTR_TRANSFER) ? 2U : 1U);
+  s_command.DataLength         = (Mode == MX25LM51245G_SPI_MODE) ? 2U : ((Rate == MX25LM51245G_DTR_TRANSFER) ? 2U : 1U);
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1122,7 +1122,7 @@ int32_t MX25LM51245G_WriteCfgRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Inte
   s_command.InstructionDTRMode = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_INSTRUCTION_DTR_ENABLE
                                  : HAL_XSPI_INSTRUCTION_DTR_DISABLE;
-  s_command.InstructionWidth    = (Mode == MX25LM51245G_SPI_MODE)
+  s_command.InstructionWidth   = (Mode == MX25LM51245G_SPI_MODE)
                                  ? HAL_XSPI_INSTRUCTION_8_BITS
                                  : HAL_XSPI_INSTRUCTION_16_BITS;
   s_command.Instruction        = (Mode == MX25LM51245G_SPI_MODE)
@@ -1132,7 +1132,7 @@ int32_t MX25LM51245G_WriteCfgRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Inte
   s_command.AddressDTRMode     = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_ADDRESS_DTR_ENABLE
                                  : HAL_XSPI_ADDRESS_DTR_DISABLE;
-  s_command.AddressWidth        = HAL_XSPI_ADDRESS_32_BITS;
+  s_command.AddressWidth       = HAL_XSPI_ADDRESS_32_BITS;
   s_command.Address            = 1U;
   s_command.AlternateBytesMode = HAL_XSPI_ALT_BYTES_NONE;
   s_command.DataMode           = (Mode == MX25LM51245G_SPI_MODE) ? HAL_XSPI_DATA_1_LINE : HAL_XSPI_DATA_8_LINES;
@@ -1140,11 +1140,11 @@ int32_t MX25LM51245G_WriteCfgRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Inte
                                  ? HAL_XSPI_DATA_DTR_ENABLE
                                  : HAL_XSPI_DATA_DTR_DISABLE;
   s_command.DummyCycles        = 0U;
-  s_command.DataLength             = (Mode == MX25LM51245G_SPI_MODE) ? 2U : ((Rate == MX25LM51245G_DTR_TRANSFER) ? 2U : 1U);
+  s_command.DataLength         = (Mode == MX25LM51245G_SPI_MODE) ? 2U : ((Rate == MX25LM51245G_DTR_TRANSFER) ? 2U : 1U);
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1189,7 +1189,7 @@ int32_t MX25LM51245G_ReadCfgRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Inter
   s_command.InstructionDTRMode = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_INSTRUCTION_DTR_ENABLE
                                  : HAL_XSPI_INSTRUCTION_DTR_DISABLE;
-  s_command.InstructionWidth    = (Mode == MX25LM51245G_SPI_MODE)
+  s_command.InstructionWidth   = (Mode == MX25LM51245G_SPI_MODE)
                                  ? HAL_XSPI_INSTRUCTION_8_BITS
                                  : HAL_XSPI_INSTRUCTION_16_BITS;
   s_command.Instruction        = (Mode == MX25LM51245G_SPI_MODE)
@@ -1199,7 +1199,7 @@ int32_t MX25LM51245G_ReadCfgRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Inter
   s_command.AddressDTRMode     = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_ADDRESS_DTR_ENABLE
                                  : HAL_XSPI_ADDRESS_DTR_DISABLE;
-  s_command.AddressWidth        = HAL_XSPI_ADDRESS_32_BITS;
+  s_command.AddressWidth       = HAL_XSPI_ADDRESS_32_BITS;
   s_command.Address            = 1U;
   s_command.AlternateBytesMode = HAL_XSPI_ALT_BYTES_NONE;
   s_command.DataMode           = (Mode == MX25LM51245G_SPI_MODE) ? HAL_XSPI_DATA_1_LINE : HAL_XSPI_DATA_8_LINES;
@@ -1215,7 +1215,7 @@ int32_t MX25LM51245G_ReadCfgRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Inter
   s_command.DQSMode            = (Rate == MX25LM51245G_DTR_TRANSFER) ? HAL_XSPI_DQS_ENABLE : HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1261,7 +1261,7 @@ int32_t MX25LM51245G_WriteCfg2Register(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Int
   s_command.InstructionDTRMode = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_INSTRUCTION_DTR_ENABLE
                                  : HAL_XSPI_INSTRUCTION_DTR_DISABLE;
-  s_command.InstructionWidth    = (Mode == MX25LM51245G_SPI_MODE)
+  s_command.InstructionWidth   = (Mode == MX25LM51245G_SPI_MODE)
                                  ? HAL_XSPI_INSTRUCTION_8_BITS
                                  : HAL_XSPI_INSTRUCTION_16_BITS;
   s_command.Instruction        = (Mode == MX25LM51245G_SPI_MODE)
@@ -1271,7 +1271,7 @@ int32_t MX25LM51245G_WriteCfg2Register(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Int
   s_command.AddressDTRMode     = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_ADDRESS_DTR_ENABLE
                                  : HAL_XSPI_ADDRESS_DTR_DISABLE;
-  s_command.AddressWidth        = HAL_XSPI_ADDRESS_32_BITS;
+  s_command.AddressWidth       = HAL_XSPI_ADDRESS_32_BITS;
   s_command.Address            = WriteAddr;
   s_command.AlternateBytesMode = HAL_XSPI_ALT_BYTES_NONE;
   s_command.DataMode           = (Mode == MX25LM51245G_SPI_MODE) ? HAL_XSPI_DATA_1_LINE : HAL_XSPI_DATA_8_LINES;
@@ -1279,11 +1279,11 @@ int32_t MX25LM51245G_WriteCfg2Register(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Int
                                  ? HAL_XSPI_DATA_DTR_ENABLE
                                  : HAL_XSPI_DATA_DTR_DISABLE;
   s_command.DummyCycles        = 0U;
-  s_command.DataLength             = (Mode == MX25LM51245G_SPI_MODE) ? 1U : ((Rate == MX25LM51245G_DTR_TRANSFER) ? 2U : 1U);
+  s_command.DataLength         = (Mode == MX25LM51245G_SPI_MODE) ? 1U : ((Rate == MX25LM51245G_DTR_TRANSFER) ? 2U : 1U);
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1338,7 +1338,7 @@ int32_t MX25LM51245G_ReadCfg2Register(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Inte
   s_command.AddressDTRMode     = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_ADDRESS_DTR_ENABLE
                                  : HAL_XSPI_ADDRESS_DTR_DISABLE;
-  s_command.AddressWidth        = HAL_XSPI_ADDRESS_32_BITS;
+  s_command.AddressWidth       = HAL_XSPI_ADDRESS_32_BITS;
   s_command.Address            = ReadAddr;
   s_command.AlternateBytesMode = HAL_XSPI_ALT_BYTES_NONE;
   s_command.DataMode           = (Mode == MX25LM51245G_SPI_MODE) ? HAL_XSPI_DATA_1_LINE : HAL_XSPI_DATA_8_LINES;
@@ -1354,7 +1354,7 @@ int32_t MX25LM51245G_ReadCfg2Register(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Inte
   s_command.DQSMode            = (Rate == MX25LM51245G_DTR_TRANSFER) ? HAL_XSPI_DQS_ENABLE : HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1403,7 +1403,7 @@ int32_t MX25LM51245G_WriteSecurityRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G
   s_command.InstructionDTRMode = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_INSTRUCTION_DTR_ENABLE
                                  : HAL_XSPI_INSTRUCTION_DTR_DISABLE;
-  s_command.InstructionWidth    = (Mode == MX25LM51245G_SPI_MODE)
+  s_command.InstructionWidth   = (Mode == MX25LM51245G_SPI_MODE)
                                  ? HAL_XSPI_INSTRUCTION_8_BITS
                                  : HAL_XSPI_INSTRUCTION_16_BITS;
   s_command.Instruction        = (Mode == MX25LM51245G_SPI_MODE)
@@ -1416,7 +1416,7 @@ int32_t MX25LM51245G_WriteSecurityRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1456,7 +1456,7 @@ int32_t MX25LM51245G_ReadSecurityRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_
   s_command.InstructionDTRMode = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_INSTRUCTION_DTR_ENABLE
                                  : HAL_XSPI_INSTRUCTION_DTR_DISABLE;
-  s_command.InstructionWidth    = (Mode == MX25LM51245G_SPI_MODE)
+  s_command.InstructionWidth   = (Mode == MX25LM51245G_SPI_MODE)
                                  ? HAL_XSPI_INSTRUCTION_8_BITS
                                  : HAL_XSPI_INSTRUCTION_16_BITS;
   s_command.Instruction        = (Mode == MX25LM51245G_SPI_MODE)
@@ -1466,7 +1466,7 @@ int32_t MX25LM51245G_ReadSecurityRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_
   s_command.AddressDTRMode     = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_ADDRESS_DTR_ENABLE
                                  : HAL_XSPI_ADDRESS_DTR_DISABLE;
-  s_command.AddressWidth        = HAL_XSPI_ADDRESS_32_BITS;
+  s_command.AddressWidth       = HAL_XSPI_ADDRESS_32_BITS;
   s_command.Address            = 0U;
   s_command.AlternateBytesMode = HAL_XSPI_ALT_BYTES_NONE;
   s_command.DataMode           = (Mode == MX25LM51245G_SPI_MODE) ? HAL_XSPI_DATA_1_LINE : HAL_XSPI_DATA_8_LINES;
@@ -1482,7 +1482,7 @@ int32_t MX25LM51245G_ReadSecurityRegister(XSPI_HandleTypeDef *Ctx, MX25LM51245G_
   s_command.DQSMode            = (Rate == MX25LM51245G_DTR_TRANSFER) ? HAL_XSPI_DQS_ENABLE : HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1559,7 +1559,7 @@ int32_t MX25LM51245G_ReadID(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface_t Mo
   s_command.DQSMode            = (Rate == MX25LM51245G_DTR_TRANSFER) ? HAL_XSPI_DQS_ENABLE : HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Configure the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1617,7 +1617,7 @@ int32_t MX25LM51245G_ResetEnable(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1655,7 +1655,7 @@ int32_t MX25LM51245G_ResetMemory(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface
   s_command.InstructionDTRMode = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_INSTRUCTION_DTR_ENABLE
                                  : HAL_XSPI_INSTRUCTION_DTR_DISABLE;
-  s_command.InstructionWidth    = (Mode == MX25LM51245G_SPI_MODE)
+  s_command.InstructionWidth   = (Mode == MX25LM51245G_SPI_MODE)
                                  ? HAL_XSPI_INSTRUCTION_8_BITS
                                  : HAL_XSPI_INSTRUCTION_16_BITS;
   s_command.Instruction        = (Mode == MX25LM51245G_SPI_MODE)
@@ -1668,7 +1668,7 @@ int32_t MX25LM51245G_ResetMemory(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1706,7 +1706,7 @@ int32_t MX25LM51245G_NoOperation(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface
   s_command.InstructionDTRMode = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_INSTRUCTION_DTR_ENABLE
                                  : HAL_XSPI_INSTRUCTION_DTR_DISABLE;
-  s_command.InstructionWidth    = (Mode == MX25LM51245G_SPI_MODE)
+  s_command.InstructionWidth   = (Mode == MX25LM51245G_SPI_MODE)
                                  ? HAL_XSPI_INSTRUCTION_8_BITS
                                  : HAL_XSPI_INSTRUCTION_16_BITS;
   s_command.Instruction        = (Mode == MX25LM51245G_SPI_MODE) ? MX25LM51245G_NOP_CMD : MX25LM51245G_OCTA_NOP_CMD;
@@ -1717,7 +1717,7 @@ int32_t MX25LM51245G_NoOperation(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interface
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO */
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
@@ -1757,7 +1757,7 @@ int32_t MX25LM51245G_EnterPowerDown(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interf
   s_command.InstructionDTRMode = (Rate == MX25LM51245G_DTR_TRANSFER)
                                  ? HAL_XSPI_INSTRUCTION_DTR_ENABLE
                                  : HAL_XSPI_INSTRUCTION_DTR_DISABLE;
-  s_command.InstructionWidth    = (Mode == MX25LM51245G_SPI_MODE)
+  s_command.InstructionWidth   = (Mode == MX25LM51245G_SPI_MODE)
                                  ? HAL_XSPI_INSTRUCTION_8_BITS
                                  : HAL_XSPI_INSTRUCTION_16_BITS;
   s_command.Instruction        = (Mode == MX25LM51245G_SPI_MODE)
@@ -1770,7 +1770,7 @@ int32_t MX25LM51245G_EnterPowerDown(XSPI_HandleTypeDef *Ctx, MX25LM51245G_Interf
   s_command.DQSMode            = HAL_XSPI_DQS_DISABLE;
 #if defined (XSPI_CCR_SIOO)
   s_command.SIOOMode           = HAL_XSPI_SIOO_INST_EVERY_CMD;
-#endif
+#endif /* XSPI_CCR_SIOO*/
 
   /* Send the command */
   if (HAL_XSPI_Command(Ctx, &s_command, HAL_XSPI_TIMEOUT_DEFAULT_VALUE) != HAL_OK)
